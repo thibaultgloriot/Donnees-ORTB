@@ -1,5 +1,6 @@
 import streamlit as st
 import pandas as pd
+from pathlib import Path
 from PIL import Image
 import importlib
 import os
@@ -14,6 +15,7 @@ st.set_page_config(
 
 # Chargement du logo
 logo = Image.open('assets/logo.jpg')
+logo_img = None
 
 # Chargement des données
 @st.cache_data
@@ -107,7 +109,7 @@ pages_to_check = [
     ("🗺️ Cartes", "cartes"),
     ("📊 Données brutes", "donnees_brutes"),
     ("⛽ Evolution du prix des carburants", "prix_carburants"),
-    ("ℹ️ À propos", "a_propos")
+    ("ℹ️ À propos et mentions légales", "a_propos")
 ]
 
 for page_name, page_file in pages_to_check:
@@ -118,7 +120,8 @@ for page_name, page_file in pages_to_check:
 st.markdown("""<style>[data-testid="stSidebarNav"] {display: none;}</style>""", unsafe_allow_html=True)
 
 with st.sidebar:
-    st.image(logo, width=200)
+    
+    st.image(logo)
     st.title("Navigation")
     
     page_options = [name for name, _ in available_pages]
